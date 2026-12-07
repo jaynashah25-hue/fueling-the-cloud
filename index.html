@@ -66,24 +66,35 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 
 /* content artboard */
 .bd{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
-.t{position:absolute;margin:0;font-size:40px;line-height:55px;opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1);pointer-events:none}
-.t.on{opacity:1;transition-duration:.9s}
+/* text blocks: the outgoing one drifts up 20 px and fades over 600 ms, the incoming one rises 20 px into place over 700 ms, starting 200 ms later */
+.t{position:absolute;margin:0;font-size:40px;line-height:55px;opacity:0;transform:translateY(20px);pointer-events:none;
+  transition:opacity .6s cubic-bezier(.25,.1,.25,1),transform .6s cubic-bezier(.25,.1,.25,1)}
+.t.out{transform:translateY(-20px)}
+.t.on{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .2s,transform .7s cubic-bezier(.25,.1,.25,1) .2s}
+/* highlight: solar yellow text, fades in over 800 ms, 1.5 s after its sentence has fully appeared */
+.hl{font-weight:500;transition:color .8s cubic-bezier(.25,.1,.25,1),font-weight .8s cubic-bezier(.25,.1,.25,1)}
+.hl.lit{color:#F3E494}
+.t .s.d .hl.lit{color:var(--dim)}
+/* on the light smokestack slides: no colour. Highlighted words go full black at 600, the rest of the paragraph dims to 70% */
+#tI{transition:opacity .6s cubic-bezier(.25,.1,.25,1),transform .6s cubic-bezier(.25,.1,.25,1),color .8s cubic-bezier(.25,.1,.25,1)}
+#tI.on{transition:opacity .7s cubic-bezier(.25,.1,.25,1) .2s,transform .7s cubic-bezier(.25,.1,.25,1) .2s,color .8s cubic-bezier(.25,.1,.25,1)}
+#tI .hl{font-weight:inherit}
+#tI:has(.hl.lit){color:rgba(30,30,30,.7)}
+#tI .hl.lit{color:#000;font-weight:600}
 .t p{margin:0}
 .t p+p{margin-top:55px}
 .t .s{transition:opacity .9s cubic-bezier(.25,.1,.25,1),color .9s cubic-bezier(.25,.1,.25,1)}
 .t .s.h{opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1),color .9s cubic-bezier(.25,.1,.25,1)}
 .t .s.d{color:var(--dim)}
-.t.sm{font-size:36px;line-height:1.08}
-.t.sm p+p{margin-top:1.08em}
+/* every narrative block in this section shares the type of the CO2 step "In 2025, carbon dioxide emissions…" */
+.t.nar{font-size:36px;line-height:1.08;letter-spacing:normal}
+.t.nar p+p{margin-top:1.08em}
 .L{left:100px;top:157px;width:735px;color:var(--cream)}
 .R{left:1010px;width:756px;color:#000}
 #tB{width:775px}
-#tI{left:961px;top:762px;width:893px;line-height:1.12;color:#1E1E1E}
-#tI .x{transition:color .9s cubic-bezier(.25,.1,.25,1),-webkit-text-stroke-color .9s cubic-bezier(.25,.1,.25,1);-webkit-text-stroke:.03em transparent}
-#tI.hl .s{color:#868686}
-#tI.hl .x{color:#1E1E1E;-webkit-text-stroke-color:#1E1E1E}
-#tJ{left:960px;top:816px;width:760px;line-height:48.6px;color:var(--cream)}
-#tK,#tL{left:1005px;top:739px;width:826px;line-height:64px;color:var(--cream)}
+#tI{left:961px;top:722px;width:893px;color:#1E1E1E}
+#tJ{left:960px;top:816px;width:760px;color:var(--cream)}
+#tK,#tL{left:1005px;top:739px;width:826px;color:var(--cream)}
 #tL{white-space:nowrap}
 /* Grace's first map slide, frame 978:3021 */
 #tM{left:104px;top:104px;width:992px;font-weight:300}
@@ -103,12 +114,17 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 
 .k{position:absolute;left:100px;bottom:100px;font-size:25px;line-height:1.25;color:var(--key);white-space:nowrap;opacity:0;transition:opacity .6s ease-out}
 .k p{margin:0}
-.k.on,.src.on{opacity:1}
-.src{position:absolute;bottom:100px;font:400 20px/1.2 Inter,Helvetica,Arial,sans-serif;color:#636363;white-space:nowrap;opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
-.src.on{transition-duration:.9s}
-.src a{color:inherit;text-decoration-thickness:1px;pointer-events:auto}
-#srcD{left:954px}
-#srcL{left:1010px;color:#454545}
+.k.on,.source.on{opacity:1}
+/* one source style for every slide: same size, font and bottom offset, left edge on the slide's copy block */
+.source{position:absolute;bottom:52px;font:400 20px/1.2 Inter,Helvetica,Arial,sans-serif;color:rgba(255,255,255,.7);white-space:nowrap;opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
+.source.on{transition-duration:.9s}
+.source.light{color:rgba(0,0,0,.7)}
+.source a{color:inherit;text-decoration-thickness:1px;pointer-events:auto}
+#srcD{left:100px}      /* slides without a chart: copy column x 100 */
+#srcS{left:954px}      /* chart slides: left edge of the chart (title and y axis labels) */
+#srcM{left:966px}
+#srcC{left:989.34px}
+#srcL{left:961px}      /* smokestack copy, #tI */
 
 /* charts */
 #ch{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
@@ -119,8 +135,8 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 #gC .ax,#gC .ttl{font-size:20.728px;fill:var(--muted)}
 .cg{opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1),filter 1.2s ease}
 .cg.on{opacity:1;transition-duration:.9s,1.2s}
-#gS{filter:blur(6px)}
-#gS.on{filter:blur(0)}
+#gS.on{transition:opacity .7s cubic-bezier(.25,.1,.25,1) .2s}     /* same fade and delay as the incoming text */
+#gS.snap .ax,#gS.snap .fd{transition:none!important}
 .ln{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease-in-out}
 .ln.on{stroke-dashoffset:0}
 .fd{opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
@@ -147,15 +163,15 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 .mob .bd{width:100%;height:100%;transform:none!important}
 .mob .t{font-size:19px;line-height:1.38}
 .mob .t p+p{margin-top:1.38em}
-.mob .t.sm{font-size:17px;line-height:1.3}
-.mob .t.sm p+p{margin-top:1.3em}
+.mob .t.nar{font-size:17px;line-height:1.3}
+.mob .t.nar p+p{margin-top:1.3em}
 .mob .L{left:20px;right:20px;width:auto;top:56px}
 .mob #tM{left:20px;right:20px;width:auto;top:56px}
 .mob #tL{white-space:normal}
 .mob .R,.mob #tI,.mob #tJ,.mob #tK,.mob #tL{left:20px;right:20px;width:auto;top:auto;bottom:64px;line-height:1.3}
 .mob .dzf{font-size:20px}.mob .dzf.s{font-size:17px}
 .mob .k{left:20px;right:20px;bottom:54px;font-size:12.5px;white-space:normal}
-.mob .src{left:20px!important;right:20px;bottom:18px;font-size:10px;white-space:normal}
+.mob .source{left:20px!important;right:20px;bottom:18px;font-size:10px;white-space:normal}
 .mob #ch{left:12px;top:44%;width:calc(100% - 24px);height:38%}
 .mob .ax,.mob .ttl{font-size:34px}
 .mob .lb{font-size:46px}
@@ -173,6 +189,13 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 .mob .after{padding:72px 20px 96px}
 .mob .after ul{font-size:17px}
 
+/* exits from the smokestack slides: slower and gentler, 1.2 s ease-in-out */
+.xsq .t.out,.xq .t.out{transition:opacity 1.2s cubic-bezier(.42,0,.58,1),transform 1.2s cubic-bezier(.42,0,.58,1)!important}
+.xsq #photo{transition:transform 1.8s cubic-bezier(.45,0,.2,1),opacity 1.2s cubic-bezier(.42,0,.58,1)!important}
+.xsq #dk{transition:opacity 1.2s cubic-bezier(.42,0,.58,1) 1.5s!important}          /* waits for the squares to fall */
+.xq #photo{transition:transform 1.8s cubic-bezier(.45,0,.2,1),opacity 1.2s cubic-bezier(.42,0,.58,1) 1.2s!important}  /* dims after the clouds have gone */
+.xq .pg .cl,.xq .pg b,.xq .pg em,.xq .pg span{transition:opacity 1.2s cubic-bezier(.42,0,.58,1),transform 1.2s cubic-bezier(.42,0,.58,1),filter 1.2s cubic-bezier(.42,0,.58,1)!important}
+
 .rm *{transition:none!important}
 </style>
 </head>
@@ -184,21 +207,23 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
   <p>Chart, US commercial electricity use, 2010 to 2025, in terawatt-hours per year. Use stays near the 2010 level of 1,330 TWh until 2021, dips to 1,287 TWh in 2020, then rises every year to 1,503 TWh in 2025, 13% above 2010. The chart fades out as a smokestack appears behind it.</p>
   <p>Most electricity still comes from burning fossil fuels, and that has a cost.</p>
   <p>After nearly two decades of falling emissions, as coal gave way to gas and renewables, power sector emissions rose again in 2025, driven by coal, as electricity demand grew.</p>
+  <p>So why coal? In 2025 natural gas got more expensive, which made coal the cheaper fuel to burn. Demand was also growing faster than new solar and wind could keep up with, and coal filled the gap.</p>
   <p>The sources for the US power sector tell an interesting story.</p>
   <p>Coal fell from about half of all electricity generation in the early 2000s, and gas passed it around 2016.</p>
   <p>In 2025, gas made 40% of the power sector's electricity, nuclear 18%, coal 17%, wind 11% and solar 7%.</p>
-  <p>Chart, share of US electricity generation by source, 2001 to 2025, on a scale of 0 to 60%. Coal falls from 51.0% in 2001 to 16.6% in 2025. Natural gas rises from 17.1% to 40.8% and passes coal in 2016. Nuclear stays close to 20%, ending at 17.7%. Wind rises from 0.2% to 10.5%, and solar from 0% to 6.7%.</p>
+  <p>Chart, share of US electricity generation by source, with a time axis from 2000 to 2025 and data from 2001 to 2025, on a scale of 0 to 60%. Coal falls from 51.0% in 2001 to 16.6% in 2025. Natural gas rises from 17.1% to 40.8% and passes coal in 2016. Nuclear stays close to 20%, ending at 17.7%. Wind rises from 0.2% to 10.5%, and solar from 0% to 6.7%.</p>
   <p>In 2025 total power generation rose about 3% to a new high of 4,275 TWh (TeraWatt hours). Coal went up by 85 TWh and gas went down by 64 TWh.</p>
   <p>Electricity demand hit a record, and in 2025 part of the new demand was met by burning more coal, so emissions went up.</p>
   <p>Chart, monthly US electricity generation from coal and natural gas in TWh, 2025 compared with 2024. Coal generation in 2025 is above 2024 in every month. Gas in 2025 is at or below 2024 in most months.</p>
   <p>1 kWh = a 100 watt light bulb on for 10 hours. 1 TWh = a year of electricity for 95,000 homes. 85 TWh = a year of electricity for 8 million homes.</p>
   <p>In 2025, carbon dioxide emissions from the US power sector rose by 4%, or 58 million metric tons. The main causes were more electricity being generated overall and more coal being burned.</p>
+  <p>Power sector emissions rose by 58 million metric tons in 2025. Most of that increase came from a single fuel.</p>
   <p>Chart, US power sector CO₂ emissions in million metric tons, one bar per year from 2001 to 2025. Emissions peak at 2,422.0 in 2007, fall to 1,421.7 in 2023, and rise to 1,485.4 in 2025. Each bar is split into CO₂ from coal and from all other fossil fuels. Coal's part rises from 672.0 in 2024 to 750.1 in 2025.</p>
   <p>Each bar = one year of CO₂ from US power plants. 1 million metric tons = 217,000 cars driving for about a year. The 2025 rise of 58 million tons = about 12.6 million cars on the road for a year.</p>
-  <p>Coal-fired generation increased by 13% and added 78 million metric tons of CO₂. Emissions for the power sector rose even though solar energy as a source grew by 34%. Experts point to several causes behind the rise, including a cold winter, high natural gas prices and data centers.</p>
-  <p>Red = CO₂ from burning coal. Remaining = CO₂ from all other fossil fuels. Coal added 78 million tons in 2025 = about 17 million cars on the road for a year.</p>
+  <p>Coal alone added 78 million metric tons of CO₂. That is like putting 17 million more cars on the road for a year.</p>
   <p>This reversed a long trend: as recently as a few years ago, emissions were falling even as the economy grew.</p>
   <p>This data does not include plants owned by businesses for their own use so there may be more emissions and power demand increases that are not being documented.</p>
+  <p>So how much are we not seeing?</p>
   <p>Burning fossil fuels releases more than carbon dioxide. The EPA continuously monitors three pollutants from power plants.</p>
   <p>CO₂, carbon dioxide. The main greenhouse gas driving climate change. NOₓ, nitrogen oxides. Contributes to smog and breathing problems. SO₂, sulfur dioxide. Causes acid rain and lung irritation.</p>
   <p>CO₂ warms the planet as a whole, but NOx, SO₂ and mercury stay closer to home. Their health effects fall hardest on the people who live near the plant.</p>
@@ -226,26 +251,30 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
   <div class="bd" id="bd">
    <svg id="ch" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet"></svg>
 
-   <div class="t L" id="tA"><p>Most electricity still comes from burning fossil fuels, and that has a cost.</p></div>
-   <div class="t L" id="tB"><p>After nearly two decades of falling emissions,<br>as coal gave way to gas and renewables,<br>power sector emissions rose again in 2025,<br>driven by coal, as electricity demand grew.</p></div>
-   <div class="t L" id="tC"><p>The sources for the US power sector tell an interesting story.</p></div>
-   <div class="t L" id="tD"><p><span class="s" data-k="d1">Coal fell from about half of all electricity generation in the early 2000s,</span><span class="s h" data-k="d2"> and gas passed it around 2016.</span></p><p><span class="s h" data-k="e2">In 2025, gas made 40% of the power sector's electricity,</span><span class="s h" data-k="e3"> nuclear 18%, coal 17%, wind 11% and solar 7%.</span></p></div>
-   <div class="t L" id="tF"><p><span class="s" data-k="f1">In 2025 total power generation rose about 3% to a new high of 4,275 TWh (TeraWatt hours). Coal went up by 85 TWh and gas went down by 64 TWh.</span></p><p><span class="s" data-k="f2">Electricity demand hit a record, and in 2025 part of the new demand was met by burning more coal, so</span><span class="s" data-k="f3"> emissions went up.</span></p></div>
-   <div class="t L sm" id="tG"><p>In 2025, carbon dioxide emissions from the US power sector rose by 4%, or 58 million metric tons. The main causes were more electricity being generated overall and more coal being burned.</p></div>
-   <div class="t L sm" id="tH"><p><span class="s" data-k="h1">Coal-fired generation increased by 13% and added 78 million metric tons of CO₂. Emissions for the power sector rose even though solar energy as a source grew by 34%. Experts point to several causes behind the rise, including a cold winter, high natural gas prices and data centers.</span></p><p><span class="s" data-k="h2">This reversed a long trend: as recently as a few years ago, emissions were falling even as the economy grew.</span></p></div>
-   <div class="t R sm" id="tI"><p><span class="s">This data does not include plants owned by businesses for their own use so there may be more emissions and power demand increases that are</span> <span class="x">not being documented.</span></p></div>
-   <div class="t R sm" id="tJ"><p>Burning fossil fuels releases more than carbon dioxide. The EPA continuously monitors three pollutants from power plants.</p></div>
-   <div class="t R sm" id="tK"><p>CO₂ warms the planet as a whole, but NOx, SO₂ and mercury stay closer to home. Their health effects fall hardest on the people who live near the plant.</p></div>
-   <div class="t R sm" id="tL"><p>So where is all of this happening?</p></div>
+   <div class="t L nar" id="tA"><p>Most electricity still comes from burning fossil fuels, and that has a cost.</p></div>
+   <div class="t L nar" id="tB"><p>After nearly two decades of falling emissions,<br>as coal gave way to gas and renewables,<br>power sector emissions <span class="hl">rose again in 2025</span>,<br>driven by coal, as electricity demand grew.</p></div>
+   <div class="t L nar" id="tW"><p>So why coal? In 2025 natural gas got more expensive, which made coal the cheaper fuel to burn. Demand was also growing faster than new solar and wind could keep up with, and coal filled the gap.</p></div>
+   <div class="t L nar" id="tC"><p>The sources for the US power sector tell an interesting story.</p></div>
+   <div class="t L nar" id="tD"><p><span class="s" data-k="d1">Coal fell from about half of all electricity generation in the early 2000s,</span><span class="s h" data-k="d2"> and gas passed it around 2016.</span></p><p><span class="s h" data-k="e2">In 2025, gas made 40% of the power sector's electricity,</span><span class="s h" data-k="e3"> nuclear 18%, coal 17%, wind 11% and solar 7%.</span></p></div>
+   <div class="t L nar" id="tF"><p><span class="s" data-k="f1">In 2025 total power generation rose about 3% to a new high of 4,275 TWh (TeraWatt hours). Coal went up by 85 TWh and gas went down by 64 TWh.</span></p><p><span class="s" data-k="f2">Electricity demand hit a record, and in 2025 part of the new demand was met by burning more coal, so</span><span class="s" data-k="f3"> emissions went up.</span></p></div>
+   <div class="t L nar" id="tG"><p>In 2025, carbon dioxide emissions from the US power sector rose by 4%, or 58 million metric tons. The main causes were more electricity being generated overall and more coal being burned.</p></div>
+   <div class="t L nar" id="tN"><p>Power sector emissions rose by 58 million metric tons in 2025. <span class="hl">Most of that increase came from a single fuel.</span></p></div>
+   <div class="t L nar" id="tH"><p><span class="s" data-k="h1">Coal alone added 78 million metric tons of CO₂. That is like putting <span class="hl">17 million more cars</span> on the road for a year.</span></p><p><span class="s" data-k="h2">This reversed a long trend: as recently as a few years ago, emissions were falling even as the economy grew.</span></p></div>
+   <div class="t R nar" id="tI"><p>This data does not include plants owned by businesses for their own use so there may be more emissions and power demand increases that are <span class="hl">not being documented</span>.</p><p><span class="s h" data-k="i2"><span class="hl">So how much are we not seeing?</span></span></p></div>
+   <div class="t R nar" id="tJ"><p>Burning fossil fuels releases more than carbon dioxide. The EPA continuously monitors three pollutants from power plants.</p></div>
+   <div class="t R nar" id="tK"><p>CO₂ warms the planet as a whole, but NOx, SO₂ and mercury stay closer to home. Their health effects fall hardest on the people who live near the plant.</p></div>
+   <div class="t R nar" id="tL"><p>So where is all of this happening?</p></div>
    <div id="map"></div>
    <div class="t L" id="tM"><p>So where are the largest AI data centers located in the US?<br>The US has 77 large AI data centers across 29 states.</p></div>
 
    <div class="k" id="k9"><p>1 kWh = a 100 watt light bulb on for 10 hours</p><p>1 TWh = a year of electricity for 95,000 homes</p><p>85 TWh = a year of electricity for 8 million homes</p></div>
    <div class="k" id="k14"><p>Each bar = one year of CO₂ from US power plants</p><p>1 million metric tons = 217,000 cars driving for about a year</p><p>The 2025 rise of 58 million tons = about 12.6 million cars on the road for a year</p></div>
-   <div class="k" id="k15"><p>Red = CO₂ from burning coal</p><p class="sw"><span data-v="a">Remaining = CO₂ from all other fossil fuels</span><span data-v="b">Cloud = CO₂ from all other fossil fuels</span></p><p>Coal added 78 million tons in 2025 = about 17 million cars on the road for a year</p></div>
 
-   <div class="src" id="srcD">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
-   <div class="src" id="srcL">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
+   <div class="source" id="srcD">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
+   <div class="source" id="srcS">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
+   <div class="source" id="srcM">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
+   <div class="source" id="srcC">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
+   <div class="source light" id="srcL">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
   </div>
  </div>
 
@@ -266,7 +295,7 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 
 <script>
 (()=>{
-const N=26;                                   // scroll stops 0 to 25
+const N=25;                                   // scroll stops 0 to 24
 const stage=document.getElementById('stage'),steps=document.getElementById('steps');
 for(let i=0;i<=N;i++)steps.appendChild(document.createElement('div'));   // one extra so the last step holds a full scroll before Grace's map
 const $=id=>document.getElementById(id);
@@ -316,8 +345,8 @@ defs.innerHTML=`
 <pattern id="cp" patternUnits="userSpaceOnUse" x="${C0}" y="${CT}" width="${C1-C0}" height="${CB-CT}"><image href="assets/cloud-texture.jpg" width="${C1-C0}" height="${CB-CT}" preserveAspectRatio="xMidYMid slice"/></pattern>`;
 
 const glow=(cx,cy,c,p)=>{const g=el('g',{class:'gl'},p);el('ellipse',{cx,cy,rx:45,ry:39,fill:c,opacity:.55,filter:'url(#gn)'},g);return g};
-const grid=(p,vals,yOf,fmt,lx=954,a=X0,b=X1)=>vals.forEach((v,i)=>{const y=yOf(v);
-  el('line',{x1:a,x2:b,y1:y,y2:y,stroke:'#fff','stroke-opacity':i?0.1:0.35,'stroke-width':1},p);
+const grid=(p,vals,yOf,fmt,lx=954,a=X0,b=X1,st)=>vals.forEach((v,i)=>{const y=yOf(v);
+  el('line',{x1:a,x2:b,y1:y,y2:y,stroke:'#fff','stroke-opacity':i?0.1:0.35,'stroke-width':1,...st},p);
   txt(fmt(v),{x:lx,y:y+6,class:'ax'},p)});
 const title=(s,p,x=954,top=100)=>txt(s,{x,y:base(top,20),class:'ttl'},p);
 const path=(arr,xOf,yOf)=>arr.map((v,i)=>(i?'L':'M')+xOf(i).toFixed(1)+' '+yOf(v).toFixed(1)).join('');
@@ -346,16 +375,14 @@ const gD=el('g',{id:'gD',class:'cg'});
 
 /* share chart, frames 967:1518 to 967:1738 */
 const gS=el('g',{id:'gS',class:'cg'});
-const sx=i=>X0+i*(X1-X0)/24,sy=v=>900-v/60*730;
-grid(gS,[0,20,40,60],sy,v=>v+'%');
-[[0,'2001'],[15,'2016'],[24,'2025']].forEach(([i,s])=>txt(s,{x:sx(i),y:base(914,20),class:'ax','text-anchor':'middle'},gS));
+// x axis runs 2000 to 2025. The data starts in 2001 (index 0), so each point sits at its own year
+const yx=y=>X0+(y-2000)*(X1-X0)/25,sx=i=>yx(2001+i),sy=v=>900-v/60*730;
+const AXS={'stroke-opacity':.45,'stroke-width':1.5};
+grid(gS,[0,20,40,60],sy,v=>v+'%',954,X0,X1,AXS);
+[2000,2005,2010,2015,2020,2025].forEach(y=>{el('line',{x1:yx(y),x2:yx(y),y1:900,y2:910,stroke:'#fff',...AXS},gS);
+  txt(String(y),{x:yx(y),y:base(918,20),class:'ax','text-anchor':'middle'},gS)});
 const sTtl=el('g',{class:'fd'},gS);title('Share of US electricity generation (%)',sTtl,954,101);
 const S={};
-const mk=el('g',{class:'fd'},gS);
-// where the gas and coal lines actually cross (between the 2015 and 2016 points)
-const d15=SH.coal[14]-SH.gas[14],d16=SH.coal[15]-SH.gas[15],xc=sx(14+d15/(d15-d16));
-el('line',{x1:xc,x2:xc,y1:230,y2:900,stroke:'#7FC7F8','stroke-opacity':.5,'stroke-width':1.5,'stroke-dasharray':'6 8'},mk);
-txt('Gas passes coal, 2016',{x:xc+12,y:base(226,24),class:'ann'},mk);
 // label tops from Figma. Coal keeps one position and colour across 967:1533 to 967:1738 so it does not jump
 const LB={gas:['Natural gas',373.4,35],nuclear:['Nuclear',636.4,35],coal:['Coal',694,35],wind:['Wind',751,30],solar:['Solar',799,30]};
 ['solar','wind','nuclear','gas','coal'].forEach(k=>{
@@ -443,30 +470,29 @@ const H0=[-49.89,-84.19,291.94];       // crop behind Darcy's chart, frame 978:2
 const ST={
  0:{ph:'P3',cam:1},                                                                   // 978:2485 Darcy's chart. Steps 0 and 1 are one scroll-linked camera move
  1:{ph:'P3',cam:1},                                                                   // 967:2083
- 2:{ph:'P3',po:.54,t:'tB',src:'L'},                                                   // 967:1512
- 3:{ph:'P3',po:.54,ch:'S',src:'D'},                                                   // 967:1516, the smoke stays (no flat frame), axes and source only
- 4:{ph:'P3',po:.54,t:'tC',ch:'S',src:'D'},                                            // 967:1518 axes
- 5:{ph:'P3',po:.54,t:'tD',p:{d1:'',d2:'h',e2:'h',e3:'h'},ch:'S',ttl:1,ln:['coal'],src:'D'},                 // 967:1533
- 6:{ph:'P3',po:.54,t:'tD',p:{d1:'',d2:'',e2:'h',e3:'h'},ch:'S',ttl:1,ln:['coal','gas'],mark:1,src:'D'},      // 967:1580
- 7:{ph:'P3',po:.54,t:'tD',p:{d1:'d',d2:'d',e2:'',e3:'h'},ch:'S',ttl:1,ln:['coal','gas'],gl:['gas'],src:'D'}, // 967:1660
- 8:{ph:'P3',po:.54,t:'tD',p:{d1:'d',d2:'d',e2:'',e3:''},ch:'S',ttl:1,ln:['coal','gas','nuclear','wind','solar'],gl:['nuclear','coal','wind','solar'],cdim:1,src:'D'}, // 967:1738
- 9:{ph:'P4',po:.15,t:'tF',p:{f1:'',f2:'h',f3:'h'},ch:'M',k:'k9',kw:1,src:'D'},        // 967:1909
- 10:{ph:'P4',po:.15,t:'tF',p:{f1:'d',f2:'',f3:''},ch:'M',feb:1,k:'k9',src:'D'},       // 967:1970
- 11:{ph:'P4',po:.39,yM:.47,t:'tF',p:{f1:'h',f2:'h',f3:''}},                           // 967:2033
- 12:{ph:'P4',po:1,dk:.65,yM:.47,t:'tG'},                                              // 967:2081
- 13:{ph:'P4',po:1,dk:.65,yM:.47,t:'tG',ch:'C',bars:.21},                              // 967:2036
- 14:{ph:'P4',po:0,cl:.22,yM:.38,t:'tG',ch:'C',bars:1,k:'k14'},                        // 967:2086
- 15:{ph:'P4',po:0,cl:.22,yM:.38,t:'tH',p:{h1:'',h2:'h'},ch:'C',bars:1,split:1,k:'k15',kv:'a'}, // 967:2139
- 16:{ph:'P4',po:0,cl:.22,yM:.38,t:'tH',p:{h1:'d',h2:''},ch:'C',bars:1,split:1,k:'k15',kv:'b'}, // 967:2218
- 17:{ph:'P16',po:1,t:'tI',src:'L'},                                                   // 967:1426
- 18:{ph:'P16',po:1,t:'tI',hl:1,sq:1,src:'L'},                                         // 967:1436
- 19:{ph:'P16',po:.93,dk:.45,t:'tJ',sq:2},                                             // 967:2297
- 20:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:1},                                             // 967:2300
- 21:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:2},                                             // 967:2309
- 22:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:3},                                             // 967:2324
- 23:{ph:'P16',po:.93,dk:.45,t:'tK',pl:3},                                             // 967:2345
- 24:{ph:'P16',po:.8,dk:.45,gd:1,t:'tL'},                                              // 978:2678
- 25:{ph:'P16',po:.21,dk:.45,gd:1,map:1,t:'tM'}                                        // 978:3021, Grace's first map slide
+ 2:{ph:'P3',po:.54,t:'tB',src:'D'},                                                   // 967:1512
+ 3:{ph:'P3',po:.54,t:'tW'},                                                           // round 6: "So why coal?"
+ 4:{ph:'P3',po:.54,t:'tC',ch:'S',ttl:1,src:'S'},                                      // 967:1518, text and full chart frame fade in together (967:1516 step removed in round 7)
+ 5:{ph:'P3',po:.54,t:'tD',p:{d1:'',d2:'h',e2:'h',e3:'h'},ch:'S',ttl:1,ln:['coal'],src:'S'},                 // 967:1533
+ 6:{ph:'P3',po:.54,t:'tD',p:{d1:'',d2:'',e2:'h',e3:'h'},ch:'S',ttl:1,ln:['coal','gas'],src:'S'},            // 967:1580
+ 7:{ph:'P3',po:.54,t:'tD',p:{d1:'d',d2:'d',e2:'',e3:'h'},ch:'S',ttl:1,ln:['coal','gas'],gl:['gas'],src:'S'}, // 967:1660
+ 8:{ph:'P3',po:.54,t:'tD',p:{d1:'d',d2:'d',e2:'',e3:''},ch:'S',ttl:1,ln:['coal','gas','nuclear','wind','solar'],gl:['nuclear','coal','wind','solar'],src:'S'}, // 967:1738
+ 9:{ph:'P4',po:.15,t:'tF',p:{f1:'',f2:'h',f3:'h'},ch:'M',k:'k9',kw:1,src:'M'},        // 967:1909
+ 10:{ph:'P4',po:.15,t:'tF',p:{f1:'d',f2:'',f3:''},ch:'M',feb:1,k:'k9',src:'M'},       // 967:1970
+ 11:{ph:'P4',po:1,dk:.65,yM:.47,t:'tG',src:'D'},                                      // 967:2081
+ 12:{ph:'P4',po:1,dk:.65,yM:.47,t:'tG',ch:'C',bars:.21,k:'k14',src:'C'},              // 967:2036
+ 13:{ph:'P4',po:0,cl:.22,yM:.38,t:'tN',ch:'C',bars:1,k:'k14',src:'C'},                // 967:2086
+ 14:{ph:'P4',po:0,cl:.22,yM:.38,t:'tH',p:{h1:'',h2:'h'},ch:'C',bars:1,split:1,k:'k14',src:'C'}, // 967:2139
+ 15:{ph:'P4',po:0,cl:.22,yM:.38,t:'tH',p:{h1:'d',h2:''},ch:'C',bars:1,split:1,k:'k14',src:'C'}, // 967:2218
+ 16:{ph:'P16',po:1,t:'tI',p:{i2:'h'},src:'L'},                                        // 967:1426
+ 17:{ph:'P16',po:1,t:'tI',p:{i2:''},sq:1,src:'L'},                                    // 967:1436
+ 18:{ph:'P16',po:.93,dk:.45,t:'tJ',sq:2},                                             // 967:2297
+ 19:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:1},                                             // 967:2300
+ 20:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:2},                                             // 967:2309
+ 21:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:3},                                             // 967:2324
+ 22:{ph:'P16',po:.93,dk:.45,t:'tK',pl:3},                                             // 967:2345
+ 23:{ph:'P16',po:.8,dk:.45,gd:1,t:'tL'},                                              // 978:2678
+ 24:{ph:'P16',po:.21,dk:.45,gd:1,map:1,t:'tM'}                                        // 978:3021, Grace's first map slide
 };
 
 const photo=$('photo'),cvA=$('cvA'),cvG=$('cvG'),pl=$('pl'),bd=$('bd');
@@ -486,22 +512,39 @@ function place(){
   mp.style.transform=mob?`translate(${20-496*k}px,${vh*.34-94*k}px) scale(${k})`:'';
   svg.setAttribute('viewBox',!mob?'0 0 1920 1080':cur===0?'930 10 910 1050':'900 60 1030 920');
 }
+/* ---------- text blocks: outgoing drifts up and fades (600 ms), incoming rises into place (700 ms, 200 ms later) ---------- */
+const TXT=[...document.querySelectorAll('.t')];
+let outMs=650;                                     // how long an outgoing block takes before it is reset below
+function showText(e,on,delay=200){
+  if(e.classList.contains('on')===on)return;
+  if(on){
+    if(e.classList.contains('out')){e.style.transition='none';e.classList.remove('out');void e.offsetWidth;e.style.transition=''}
+    e.style.transitionDelay=RM.matches?'0ms':delay+'ms';e.classList.add('on');
+  }else{
+    e.style.transitionDelay='0ms';e.classList.remove('on');e.classList.add('out');
+    const tok=e._tok=(e._tok||0)+1;
+    setTimeout(()=>{if(e._tok!==tok||e.classList.contains('on'))return;
+      e.style.transition='none';e.classList.remove('out');void e.offsetWidth;e.style.transition=''},RM.matches?0:outMs);
+  }
+}
+
 /* ---------- handoff in: one camera move from Darcy's chart (978:2485) to the smoke on 967:2083 ---------- */
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let camT=0,camGoal=0,camOn=false,camRaf=0,intro=0;
-function camGoalFrom(pos){return Math.min(1,Math.max(0,pos/.85))}       // the move finishes 85% of the way into step 1
+let camT=0,camGoal=0,camFrom=0,camStart=0,camDur=0,camOn=false,camRaf=0,intro=0;
+const CAM_MS=3000;                                                        // one step from Darcy's chart to the smoke
+function camTo(g){if(g===camGoal)return;camFrom=camT;camGoal=g;camStart=performance.now();camDur=Math.abs(g-camT)*CAM_MS;camKick()}
 function camDraw(){
   const t=camT,e=ease(t),P=CROP.P3,L=(a,b)=>a+(b-a)*e;
   photo.style.transform=`translate(${L(H0[0],P[0])*19.2}px,${L(H0[1],P[1])*10.8}px) scale(${L(H0[2],P[2])/100})`;
   photo.style.opacity=L(.24,.54)*intro;
   $('bk').style.opacity=1-e;
   $('gD').style.opacity=.5*(1-Math.min(1,t/.4));                        // chart fades over the first 40%
-  $('tA').classList.toggle('on',cur===1&&t>.985);                       // words only after the zoom settles
+  showText($('tA'),cur===1&&t>.985,0);                                  // words only after the zoom settles
 }
 function camTick(){
   camRaf=0;if(!camOn)return;
-  const rm=RM.matches,d=camGoal-camT;
-  camT=rm?(camGoal<.5?0:1):(Math.abs(d)<.002?camGoal:camT+d*.12);
+  const rm=RM.matches;
+  camT=rm||!camDur?camGoal:camFrom+(camGoal-camFrom)*Math.min(1,(performance.now()-camStart)/camDur);
   if(intro<1)intro=rm?1:Math.min(1,intro+.025);
   camDraw();if(camT!==camGoal||intro<1)camRaf=requestAnimationFrame(camTick);
 }
@@ -511,36 +554,43 @@ function setCrop(k){crop=k;const [l,t,w]=CROP[k];photo.style.transform=`translat
 function apply(n){
   const S0=ST[cur]||{},s=ST[n],from=cur;timers.forEach(clearTimeout);timers=[];
   cur=n;
-  const hOut=from===23&&n===24,hMap=from===24&&n===25,rm=RM.matches;
+  const hOut=from===22&&n===23,hMap=from===23&&n===24,rm=RM.matches;
+  const sqOut=from===17&&n===18;                       // leaving the smokestack slides, to the pollutants or to the final question
+  stage.classList.toggle('xsq',sqOut&&!rm);stage.classList.toggle('xq',hOut&&!rm);outMs=(sqOut||hOut)&&!rm?1250:650;
   // steps 0 and 1: the scroll drives the photo, chart and black layer directly
   camOn=!!s.cam;photo.style.transition=camOn?'none':'';
-  if(camOn){crop=s.ph;place();camKick()}
+  if(camOn){crop=s.ph;place();camTo(n===1?1:0);camKick()}
   else{intro=1;if(S0.cam){camT=camGoal=1;camDraw()}
     setCrop(s.ph);photo.style.opacity=s.po;$('bk').style.opacity=0;$('gD').style.opacity=0}
   $('cloudbg').style.opacity=s.cl||0;
-  const dk=$('dk');dk.style.transitionDelay=(n===19&&from===18&&!rm)?'1.5s':'0s';dk.style.opacity=s.dk||0;
+  const dk=$('dk');dk.style.transitionDelay=(sqOut&&!rm)?'1.5s':'0s';dk.style.opacity=s.dk||0;
   $('yM').style.opacity=s.yM||0;
   // handoff out: the clouds go first, then the grid draws in line by line, then the question
   const g=$('grid');
-  if(s.gd&&!S0.gd){g.style.transition='none';g.style.opacity=1;drawGrid(false);void g.getBoundingClientRect();drawGrid(true,hOut?700:0)}
+  if(s.gd&&!S0.gd){g.style.transition='none';g.style.opacity=1;drawGrid(false);void g.getBoundingClientRect();drawGrid(true,hOut?1200:0)}
   else if(!s.gd){g.style.transition='';g.style.opacity=0;if(S0.gd)later(()=>drawGrid(false),800)}
-  if(hOut&&!rm)photo.style.transitionDelay='0s, .7s';
   // map into Grace's section: the question fades, tiles build in a random order, then her words. Back up, they dissolve in reverse
   tiles.forEach((d,i)=>{const k=tOrder.indexOf(i);d.style.transitionDelay=rm?'0ms':(s.map?(hMap?400:0)+k*15:(tiles.length-1-k)*15)+'ms';d.classList.toggle('on',!!s.map)});
   // text
-  document.querySelectorAll('.t').forEach(e=>{if(e.id==='tA'&&s.cam)return;const on=e.id===s.t;e.classList.toggle('on',on);
-    e.style.transitionDelay=on&&!rm&&e.id!==S0.t&&(hOut||hMap)?(hOut?700+GRID_MS:400+TILE_MS)+'ms':'0s'});
+  const inDelay=hOut?1200+GRID_MS:hMap?400+TILE_MS:200;
+  TXT.forEach(e=>{if(e.id==='tA'&&s.cam)return;showText(e,e.id===s.t,inDelay)});
   if(s.p){const fresh=S0.t!==s.t,els=[];
     for(const k in s.p){const e=document.querySelector(`[data-k="${k}"]`);els.push(e);if(fresh)e.style.transition='none';
       e.classList.toggle('h',s.p[k]==='h');e.classList.toggle('d',s.p[k]==='d')}
     if(fresh){void document.body.offsetWidth;els.forEach(e=>e.style.transition='')}}
-  $('tI').classList.toggle('hl',!!s.hl);
+  // highlights turn yellow 300 ms after their sentence has finished appearing
+  document.querySelectorAll('.t .hl').forEach(h=>{
+    const blk=h.closest('.t'),sp=h.closest('.s'),vis=blk.id===s.t&&!(sp&&sp.classList.contains('h'));
+    if(!vis){if(blk.id===s.t)h.classList.remove('lit');else setTimeout(()=>{if(!blk.classList.contains('on'))h.classList.remove('lit')},650);return}
+    if(h.classList.contains('lit'))return;
+    later(()=>h.classList.add('lit'),(blk.id!==S0.t?inDelay+700:900)+1500);   // 1.5 s after the sentence has fully appeared
+  });
   document.querySelectorAll('.k').forEach(e=>e.classList.toggle('on',e.id===s.k));
   $('k9').classList.toggle('w',!!s.kw);
-  document.querySelectorAll('.k .sw span').forEach(e=>e.classList.toggle('h',e.dataset.v!==(s.kv||'a')));
-  $('srcD').classList.toggle('on',s.src==='D');$('srcL').classList.toggle('on',s.src==='L');
+  ['D','S','M','C','L'].forEach(k=>$('src'+k).classList.toggle('on',s.src===k));
   // charts. The share chart axes fade in a moment after the stage clears.
-  $('gS').style.transitionDelay='0s';
+  const gSel=$('gS');
+  if(s.ch==='S'&&S0.ch!=='S'){gSel.classList.add('snap');requestAnimationFrame(()=>requestAnimationFrame(()=>gSel.classList.remove('snap')))}  // the frame arrives finished, in one fade
   ['S','M','C'].forEach(c=>$('g'+c).classList.toggle('on',s.ch===c));
   $('gS').classList.toggle('lit',!!s.ttl);sTtl.classList.toggle('on',!!s.ttl);
   const lines=s.ln||[];
@@ -552,7 +602,6 @@ function apply(n){
     lab.classList.toggle('on',on);
     lab.style.transitionDelay=on&&!was?'1.2s':'0s';
   });
-  mk.classList.toggle('on',!!s.mark);mk.style.transitionDelay=s.mark&&!S0.mark?'1.2s':'0s';
   // glows wait for their lines to finish drawing
   const newLines=lines.filter(k=>!(S0.ln||[]).includes(k)).length;
   for(const k in S.glow){S.glow[k].classList.toggle('on',(s.gl||[]).includes(k)&&(S0.gl||[]).includes(k))}
@@ -578,15 +627,76 @@ function apply(n){
   [1,2,3].forEach(i=>$('pg'+i).classList.toggle('on',(s.pl||0)>=i));
 }
 
+/* ---------- stepped scroll: one wheel gesture, swipe or key press moves exactly one step ---------- */
+const LOCK_MS=900;
+let lockUntil=0,snapT=0;
+const storyTop=()=>steps.getBoundingClientRect().top+scrollY;
+const posNow=()=>(scrollY-storyTop())/innerHeight;
+function go(d){
+  const n=cur+d;if(n<0||n>N-1)return;
+  lockUntil=performance.now()+LOCK_MS;
+  apply(n);scrollTo(0,storyTop()+n*innerHeight);
+}
+// where the page is: 'in' while the story is pinned, 'hold' in the last screen before the sources, 'out' elsewhere
+function zone(){const p=posNow();return p>=-.01&&p<=N-1+.01?'in':p>N-1&&p<N-.01?'hold':'out'}
+// should this input leave the story (top of the page, or down from the last step)?
+function leaves(dir){return (dir<0&&cur===0&&posNow()<=.01)||(dir>0&&cur===N-1)}
+
+// wheel and trackpad. A gesture starts after a 180 ms pause, or when the deltas grow again
+// (a new swipe during momentum). Momentum tails only shrink, so they never count as a new gesture.
+let wLast=0,wAbs=0,wDir=0,armed=false,acc=0,freeRide=false;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY)return;                                   // pinch zoom
+  const now=performance.now(),a=Math.abs(e.deltaY),dir=e.deltaY>0?1:-1,locked=now<lockUntil;
+  const fresh=now-wLast>180||a>wAbs*1.5+4||(dir!==wDir&&now-wLast>60);
+  wLast=now;wAbs=a;wDir=dir;
+  if(fresh){freeRide=false;armed=!locked;acc=0}
+  if(locked)armed=false;
+  const z=zone();
+  if(z==='out'||(z==='hold'&&dir>0))return;                        // normal page scroll
+  if(freeRide)return;                                               // this gesture already left the story
+  if(z==='in'&&leaves(dir)&&armed){freeRide=true;return}           // a fresh gesture past either end scrolls the page
+  e.preventDefault();
+  if(!armed)return;
+  acc+=e.deltaY;
+  if(Math.abs(acc)>=6){armed=false;acc=0;go(dir)}
+},{passive:false});
+
+// keyboard
+addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const k=e.key,dir=k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)?1:k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey)?-1:0;
+  if(!dir)return;
+  const z=zone();
+  if(z==='out'||(z==='hold'&&dir>0))return;
+  if(z==='in'&&leaves(dir)&&!e.repeat&&performance.now()>=lockUntil)return;
+  e.preventDefault();
+  if(e.repeat||performance.now()<lockUntil)return;
+  go(dir);
+});
+
+// touch: one swipe, one step
+let ty0=0,tUsed=false,tFree=false;
+addEventListener('touchstart',e=>{ty0=e.touches[0].clientY;tUsed=false;tFree=false},{passive:true});
+addEventListener('touchmove',e=>{
+  if(tFree)return;
+  const dy=ty0-e.touches[0].clientY,dir=dy>0?1:-1,z=zone();
+  if(z==='out'||(z==='hold'&&dir>0)){tFree=true;return}
+  if(Math.abs(dy)<4){e.preventDefault();return}
+  if(z==='in'&&leaves(dir)&&!tUsed&&performance.now()>=lockUntil){tFree=true;return}
+  e.preventDefault();
+  if(!tUsed&&Math.abs(dy)>40&&performance.now()>=lockUntil){tUsed=true;go(dir)}
+},{passive:false});
+
+// scroll from anything else (scroll bar, find in page, a resize) still picks the nearest step and settles on it
 function onScroll(){
-  const r=steps.getBoundingClientRect(),vh=innerHeight;
-  const pos=-r.top/vh,n=Math.max(0,Math.min(N-1,Math.floor(pos+.5)));
-  camGoal=camGoalFrom(pos);
+  const pos=posNow(),n=Math.max(0,Math.min(N-1,Math.round(pos)));
   if(n!==cur)apply(n);
-  if(camOn)camKick();
+  clearTimeout(snapT);
+  snapT=setTimeout(()=>{const p=posNow();if(p>.002&&p<N-1-.002&&Math.abs(p-Math.round(p))>.002)scrollTo(0,storyTop()+Math.round(p)*innerHeight)},180);
 }
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
-addEventListener('resize',place);
+addEventListener('resize',()=>{place();if(zone()==='in')scrollTo(0,storyTop()+cur*innerHeight)});
 // first paint without animation
 document.documentElement.classList.add('rm');setCrop('P3');onScroll();
 requestAnimationFrame(()=>requestAnimationFrame(()=>setRM()));
