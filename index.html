@@ -175,6 +175,10 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 
 .rm *{transition:none!important}
 </style>
+<!-- GRACE:head -->
+<link rel="stylesheet" href="https://use.typekit.net/tqr2xwr.css">
+<link rel="stylesheet" href="css/grace.css?v=28">
+<!-- /GRACE:head -->
 </head>
 <body>
 <main>
@@ -202,7 +206,7 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
   <p>Burning fossil fuels releases more than carbon dioxide. The EPA continuously monitors three pollutants from power plants.</p>
   <p>CO₂, carbon dioxide. The main greenhouse gas driving climate change. NOₓ, nitrogen oxides. Contributes to smog and breathing problems. SO₂, sulfur dioxide. Causes acid rain and lung irritation.</p>
   <p>CO₂ warms the planet as a whole, but NOx, SO₂ and mercury stay closer to home. Their health effects fall hardest on the people who live near the plant.</p>
-  <p>So where is all of this happening?</p>
+  <p>Where is all of this happening?</p>
   <p>Map of the US with one square per state. So where are the largest AI data centers located in the US? The US has 77 large AI data centers across 29 states.</p>
  </div>
 
@@ -236,7 +240,7 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
    <div class="t R sm" id="tI"><p><span class="s">This data does not include plants owned by businesses for their own use so there may be more emissions and power demand increases that are</span> <span class="x">not being documented.</span></p></div>
    <div class="t R sm" id="tJ"><p>Burning fossil fuels releases more than carbon dioxide. The EPA continuously monitors three pollutants from power plants.</p></div>
    <div class="t R sm" id="tK"><p>CO₂ warms the planet as a whole, but NOx, SO₂ and mercury stay closer to home. Their health effects fall hardest on the people who live near the plant.</p></div>
-   <div class="t R sm" id="tL"><p>So where is all of this happening?</p></div>
+   <div class="t R sm" id="tL"><p>Where is all of this happening?</p></div>
    <div id="map"></div>
    <div class="t L" id="tM"><p>So where are the largest AI data centers located in the US?<br>The US has 77 large AI data centers across 29 states.</p></div>
 
@@ -251,6 +255,24 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 
  <div class="steps" id="steps" aria-hidden="true"></div>
 </section>
+<!-- GRACE:section -->
+<section class="scrolly" id="grace" data-lead="2.5" data-src="assets/grace/steps/step-" data-count="18">
+  <div class="g-stage" aria-hidden="true"></div>
+  <div class="g-steps"></div>
+</section>
+
+<!-- ===== RESOURCES: content of the last scroll step (js/grace.js, res:true). Shown inside the stage like the other steps. -->
+<template id="resources">
+  <h2>Resources</h2>
+  <ol>
+    <li><span>Epoch AI. (n.d.). <i>Frontier data centers</i> [Data set].</span> <a href="https://epoch.ai/data/data-centers" target="_blank" rel="noopener">https://epoch.ai/data/data-centers</a></li>
+    <li><span>Global Energy Monitor. (2026, August). <i>Global Oil and Gas Plant Tracker</i> [Data set].</span> <a href="https://globalenergymonitor.org/projects/global-oil-gas-plant-tracker" target="_blank" rel="noopener">https://globalenergymonitor.org/projects/global-oil-gas-plant-tracker</a></li>
+    <li><span>Seets, S. (2026, April 13). <i>Most new data centers in the U.S. are coming to rural areas</i>. Pew Research Center.</span> <a href="https://www.pewresearch.org/short-reads/2026/04/13/most-new-data-centers-in-the-us-are-coming-to-rural-areas/" target="_blank" rel="noopener">https://www.pewresearch.org/short-reads/2026/04/13/most-new-data-centers-in-the-us-are-coming-to-rural-areas/</a></li>
+    <li><span>U.S. Energy Information Administration. (n.d.). <i>Electric Power Annual 2025</i>.</span> <a href="https://www.eia.gov/electricity/annual/" target="_blank" rel="noopener">https://www.eia.gov/electricity/annual/</a></li>
+    <li><span>U.S. Environmental Protection Agency. (n.d.). <i>Clean Air Markets Program Data (CAMPD)</i> [Data set].</span> <a href="https://campd.epa.gov/" target="_blank" rel="noopener">https://campd.epa.gov/</a></li>
+  </ol>
+</template>
+<!-- /GRACE:section -->
 
 <section class="after" id="sources">
  <div class="in">
@@ -268,7 +290,7 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 (()=>{
 const N=26;                                   // scroll stops 0 to 25
 const stage=document.getElementById('stage'),steps=document.getElementById('steps');
-for(let i=0;i<=N;i++)steps.appendChild(document.createElement('div'));   // one extra so the last step holds a full scroll before Grace's map
+for(let i=0;i<=N+6;i++)steps.appendChild(document.createElement('div'));   // one extra so the last step holds a full scroll before Grace's map
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const setRM=()=>document.documentElement.classList.toggle('rm',RM.matches);setRM();RM.addEventListener?.('change',setRM);
@@ -465,8 +487,8 @@ const ST={
  21:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:2},                                             // 967:2309
  22:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:3},                                             // 967:2324
  23:{ph:'P16',po:.93,dk:.45,t:'tK',pl:3},                                             // 967:2345
- 24:{ph:'P16',po:.8,dk:.45,gd:1,t:'tL'},                                              // 978:2678
- 25:{ph:'P16',po:.21,dk:.45,gd:1,map:1,t:'tM'}                                        // 978:3021, Grace's first map slide
+ 24:{ph:'P16',po:.8,dk:.45,t:'tL'},                                              // 978:2678
+ 25:{ph:'P16',po:.8,dk:.45,t:'tL',tl:1}                                        // 978:3021, Grace's first map slide
 };
 
 const photo=$('photo'),cvA=$('cvA'),cvG=$('cvG'),pl=$('pl'),bd=$('bd');
@@ -528,8 +550,8 @@ function apply(n){
   // map into Grace's section: the question fades, tiles build in a random order, then her words. Back up, they dissolve in reverse
   tiles.forEach((d,i)=>{const k=tOrder.indexOf(i);d.style.transitionDelay=rm?'0ms':(s.map?(hMap?400:0)+k*15:(tiles.length-1-k)*15)+'ms';d.classList.toggle('on',!!s.map)});
   // text
-  document.querySelectorAll('.t').forEach(e=>{if(e.id==='tA'&&s.cam)return;const on=e.id===s.t;e.classList.toggle('on',on);
-    e.style.transitionDelay=on&&!rm&&e.id!==S0.t&&(hOut||hMap)?(hOut?700+GRID_MS:400+TILE_MS)+'ms':'0s'});
+  $('tL').classList.toggle('tl',!!s.tl);document.querySelectorAll('.t').forEach(e=>{if(e.id==='tA'&&s.cam)return;const on=e.id===s.t;e.classList.toggle('on',on);
+    e.style.transitionDelay=on&&!rm&&e.id!==S0.t&&(hOut||hMap)?(hOut?700:400+TILE_MS)+'ms':'0s'});
   if(s.p){const fresh=S0.t!==s.t,els=[];
     for(const k in s.p){const e=document.querySelector(`[data-k="${k}"]`);els.push(e);if(fresh)e.style.transition='none';
       e.classList.toggle('h',s.p[k]==='h');e.classList.toggle('d',s.p[k]==='d')}
@@ -592,5 +614,11 @@ document.documentElement.classList.add('rm');setCrop('P3');onScroll();
 requestAnimationFrame(()=>requestAnimationFrame(()=>setRM()));
 })();
 </script>
+<!-- GRACE:js -->
+<script src="js/grace/tiles.js?v=28"></script>
+<script src="js/grace/seq.js?v=28"></script>
+<script src="js/grace/grace.js?v=28"></script>
+<script src="js/grace/scrolly.js?v=28"></script>
+<!-- /GRACE:js -->
 </body>
 </html>
